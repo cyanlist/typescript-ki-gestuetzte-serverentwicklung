@@ -1,8 +1,11 @@
+import { NotFoundError, PokedexNumberExistsError } from './pokemon/service/errors.mts';
+import { problemDetails, status } from './problem-details.mts';
+import { BadRequestError } from './pokemon/router/errors.mts';
 import { Hono } from 'hono';
-import { NotFoundError } from './pokemon/service/errors.mts';
 import { ZodError } from 'zod';
 import { compress } from 'hono/compress';
 import { router as pokemonRouter } from './pokemon/router/pokemon-router.mts';
+import { router as pokemonWriteRouter } from './pokemon/router/pokemon-write-router.mts';
 import { secureHeaders } from 'hono/secure-headers';
 
 export const app = new Hono();
@@ -11,17 +14,27 @@ app.use(secureHeaders(), compress());
 
 app.get('/health', (c) => c.json({ status: 'up' }));
 app.route('/rest', pokemonRouter);
+app.route('/rest', pokemonWriteRouter);
 
-const BAD_REQUEST = 400;
+app.notFound((c) => problemDetails(c, status.notFound));
 
 // oxlint-disable-next-line promise/prefer-await-to-callbacks
 app.onError((err, c) => {
     if (err instanceof NotFoundError) {
-        return c.notFound();
+        return problemDetails(c, status.notFound, { detail: err.message });
+    }
+    if (err instanceof BadRequestError) {
+        return problemDetails(c, status.badRequest, { detail: err.message });
     }
     if (err instanceof ZodError) {
-        return c.json(err.issues, BAD_REQUEST);
+        return problemDetails(c, status.unprocessableContent, {
+            detail: 'Validation failed.',
+            errors: err.issues,
+        });
+    }
+    if (err instanceof PokedexNumberExistsError) {
+        return problemDetails(c, status.unprocessableContent, { detail: err.message });
     }
     console.error(err);
-    return c.body(null, 500);
+    return problemDetails(c, status.internalServerError);
 });
