@@ -174,7 +174,11 @@ Liegt unter `extras/bruno/pokemon` (auf `main` aus `practice` holen:
 
 - In VS Code die Bruno-Extension öffnen und den Ordner `extras/bruno/pokemon` als Collection öffnen.
 - Environment `pokemon` auswählen (Client-Secret und Passwort sind dort eingetragen).
-- SSL-Zertifikatsprüfung in den Bruno-Einstellungen ausschalten (selbstsigniertes Zertifikat).
+- SSL-Zertifikatsprüfung ausschalten (selbstsigniertes Zertifikat): Zahnrad unten links im
+  Bruno-Bereich → Preferences → „SSL/TLS Certificate Verification“ aus.
+- Ganze Collection im Terminal (bei der Build-Abfrage von pnpm einfach Enter):
+  `cd extras\bruno\pokemon; pnpm dlx @usebruno/cli run --env pokemon --insecure; cd ..\..\..`
+- Kein `auth: none` verwenden (wird nicht unterstützt): Requests ohne Token lassen `auth` weg.
 - Ordner `Create` und `Update` holen den Token automatisch per OAuth 2 (Password Grant) als `admin`,
   `Create as user` als `user`, `Without token` schickt keinen Token.
 - `Update` der Reihe nach ausführen (Runner): Request 1 legt ein Pokemon an, die weiteren ändern es.

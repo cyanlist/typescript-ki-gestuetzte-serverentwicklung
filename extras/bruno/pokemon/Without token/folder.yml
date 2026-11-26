@@ -2,6 +2,3 @@ info:
   name: Without token
   type: folder
   seq: 7
-
-request:
-  auth: none

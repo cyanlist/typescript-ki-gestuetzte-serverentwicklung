@@ -13,7 +13,6 @@ http:
     type: json
     data: |-
       { "pokedexNumber": 501, "type1": "WATER" }
-  auth: none
 
 runtime:
   assertions:

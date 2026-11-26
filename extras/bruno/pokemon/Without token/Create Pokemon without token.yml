@@ -23,7 +23,6 @@ http:
           { "name": "Leer", "type": "NORMAL", "level": 1 }
         ]
       }
-  auth: none
 
 runtime:
   scripts:
