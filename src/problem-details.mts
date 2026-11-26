@@ -36,6 +36,7 @@ export const problemDetails = (
         instance: c.req.path,
         ...members,
     };
+
     return c.body(JSON.stringify(body), statusCode, {
         'Content-Type': 'application/problem+json',
     });

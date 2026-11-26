@@ -11,11 +11,14 @@ const BEARER = /^Bearer (?<token>\S+)$/u;
 
 const verify = async (authorization: string | undefined) => {
     const token = BEARER.exec(authorization ?? '')?.groups?.['token'];
+
     if (token === undefined) {
         throw new UnauthorizedError('Bearer token is missing.');
     }
+
     try {
         const { payload } = await jwtVerify(token, jwks, { issuer, algorithms: ['RS256'] });
+
         return payload;
     } catch {
         throw new UnauthorizedError('Bearer token is invalid or expired.');
@@ -33,8 +36,10 @@ export const rolesRequired = (...roles: readonly Role[]) =>
     defineMiddleware(async (c, next) => {
         const payload = await verify(c.req.header('Authorization'));
         const tokenRoles = rolesOf(payload);
+
         if (!roles.some((role) => tokenRoles.includes(role))) {
             throw new ForbiddenError(`One of the roles ${roles.join(', ')} is required.`);
         }
+
         return await next();
     });

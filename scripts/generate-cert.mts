@@ -12,6 +12,7 @@ const KEY_SIZE = 4096;
 const exists = async (file: Readonly<URL>) => {
     try {
         await access(file);
+
         return true;
     } catch {
         return false;
@@ -19,6 +20,7 @@ const exists = async (file: Readonly<URL>) => {
 };
 
 const force = process.argv.includes('--force');
+
 if (!force && (await exists(keyFile)) && (await exists(certFile))) {
     console.log('TLS key and certificate already exist, use "pnpm cert --force" to replace them.');
     process.exit(0);
@@ -26,6 +28,7 @@ if (!force && (await exists(keyFile)) && (await exists(certFile))) {
 
 const notBeforeDate = new Date();
 const notAfterDate = new Date(notBeforeDate);
+
 notAfterDate.setFullYear(notAfterDate.getFullYear() + VALIDITY_YEARS);
 
 const { private: key, cert } = await generate([{ name: 'commonName', value: 'localhost' }], {
@@ -48,6 +51,9 @@ const { private: key, cert } = await generate([{ name: 'commonName', value: 'loc
 });
 
 await mkdir(tlsDir, { recursive: true });
+
 await writeFile(keyFile, key);
+
 await writeFile(certFile, cert);
+
 console.log(`Created ${fileURLToPath(keyFile)} and ${fileURLToPath(certFile)}`);

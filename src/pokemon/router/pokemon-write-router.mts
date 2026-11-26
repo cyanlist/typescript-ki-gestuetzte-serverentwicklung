@@ -23,16 +23,19 @@ router.post('/', rolesRequired('admin'), async (c) => {
 
     const baseUrl = c.req.url.replace(/\/$/u, '');
     c.header('Location', `${baseUrl}/${id}`);
+
     return c.body(null, 201);
 });
 
 router.put('/:id', rolesRequired('admin'), async (c) => {
     const id = c.req.param('id');
+
     if (!ID_PATTERN.test(id)) {
         return c.notFound();
     }
 
     const ifMatch = c.req.header('If-Match');
+
     if (ifMatch === undefined) {
         return problemDetails(c, status.preconditionRequired, {
             detail: 'Header "If-Match" is missing.',
@@ -43,5 +46,6 @@ router.put('/:id', rolesRequired('admin'), async (c) => {
     const version = await update(Number(id), pokemon, ifMatch);
 
     c.header('ETag', `"${version}"`);
+
     return c.body(null, 204);
 });

@@ -39,5 +39,7 @@ export const PokemonCreateSchema = PokemonSchema.extend({
 export const PokemonUpdateSchema = PokemonSchema.refine(typesDiffer, typesDifferError);
 
 export type SearchParams = z.infer<typeof SearchParamsSchema>;
+
 export type PokemonCreate = z.infer<typeof PokemonCreateSchema>;
+
 export type PokemonUpdate = z.infer<typeof PokemonUpdateSchema>;

@@ -19,7 +19,9 @@ export const app = new Hono();
 app.use(secureHeaders(), compress());
 
 app.get('/health', (c) => c.json({ status: 'up' }));
+
 app.route('/rest', pokemonRouter);
+
 app.route('/rest', pokemonWriteRouter);
 
 app.notFound((c) => problemDetails(c, status.notFound));
@@ -29,28 +31,37 @@ app.onError((err, c) => {
     if (err instanceof NotFoundError) {
         return problemDetails(c, status.notFound, { detail: err.message });
     }
+
     if (err instanceof BadRequestError) {
         return problemDetails(c, status.badRequest, { detail: err.message });
     }
+
     if (err instanceof ZodError) {
         return problemDetails(c, status.unprocessableContent, {
             detail: 'Validation failed.',
             errors: err.issues,
         });
     }
+
     if (err instanceof PokedexNumberExistsError) {
         return problemDetails(c, status.unprocessableContent, { detail: err.message });
     }
+
     if (err instanceof VersionInvalidError || err instanceof VersionOutdatedError) {
         return problemDetails(c, status.preconditionFailed, { detail: err.message });
     }
+
     if (err instanceof UnauthorizedError) {
         c.header('WWW-Authenticate', 'Bearer');
+
         return problemDetails(c, status.unauthorized, { detail: err.message });
     }
+
     if (err instanceof ForbiddenError) {
         return problemDetails(c, status.forbidden, { detail: err.message });
     }
+
     console.error(err);
+
     return problemDetails(c, status.internalServerError);
 });

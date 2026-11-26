@@ -16,6 +16,7 @@ const checkUniquePokedexNumber = async (pokedexNumber: number, ownId?: number) =
         where: { pokedexNumber },
         columns: { id: true },
     });
+
     if (existing !== undefined && existing.id !== ownId) {
         throw new PokedexNumberExistsError(pokedexNumber);
     }
@@ -29,36 +30,45 @@ export const create = async ({ name, moves, ...pokemon }: PokemonCreate) => {
             .insert(pokemonTable)
             .values(pokemon)
             .returning({ id: pokemonTable.id });
+
         if (inserted === undefined) {
             throw new Error('Pokemon was not inserted.');
         }
+
         const { id: pokemonId } = inserted;
 
         await tx.insert(nameTable).values({ ...name, pokemonId });
+
         if (moves.length > 0) {
             const moveRows = moves.map((move) => {
                 return { ...move, pokemonId };
             });
+
             await tx.insert(moveTable).values(moveRows);
         }
+
         return pokemonId;
     });
 };
 
 const parseVersion = (ifMatch: string) => {
     const version = VERSION_PATTERN.exec(ifMatch)?.groups?.['version'];
+
     if (version === undefined) {
         throw new VersionInvalidError(ifMatch);
     }
+
     return Number(version);
 };
 
 export const update = async (id: number, pokemon: PokemonUpdate, ifMatch: string) => {
     const version = parseVersion(ifMatch);
     const exists = await db.query.pokemonTable.findFirst({ where: { id }, columns: { id: true } });
+
     if (exists === undefined) {
         throw new NotFoundError(`There is no Pokemon with ID ${id}.`);
     }
+
     await checkUniquePokedexNumber(pokemon.pokedexNumber, id);
 
     // Version check and increment in one statement: no lost update between read and write
@@ -72,8 +82,10 @@ export const update = async (id: number, pokemon: PokemonUpdate, ifMatch: string
         })
         .where(and(eq(pokemonTable.id, id), eq(pokemonTable.version, version)))
         .returning({ version: pokemonTable.version });
+
     if (updated === undefined) {
         throw new VersionOutdatedError(version);
     }
+
     return updated.version;
 };
