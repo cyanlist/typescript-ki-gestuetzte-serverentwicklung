@@ -2,7 +2,7 @@
   "name": "pokemon",
   "version": "2026.11.0",
   "private": true,
-  "description": "REST server for generation 5 Pokemon with Hono, Drizzle and Keycloak",
+  "description": "REST server for Pokemon with Hono, Drizzle and Keycloak",
   "type": "module",
   "scripts": {
     "start": "node --env-file=.env src/index.mts",

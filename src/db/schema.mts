@@ -47,10 +47,7 @@ export const pokemonTable = pokemonSchema.table(
     (table) => [
         unique('pokemon_pokedex_number_key').on(table.pokedexNumber),
         check('pokemon_check', sql`((type2 IS NULL) OR (type2 <> type1))`),
-        check(
-            'pokemon_pokedex_number_check',
-            sql`((pokedex_number >= 494) AND (pokedex_number <= 649))`,
-        ),
+        check('pokemon_pokedex_number_check', sql`(pokedex_number >= 1)`),
     ],
 );
 

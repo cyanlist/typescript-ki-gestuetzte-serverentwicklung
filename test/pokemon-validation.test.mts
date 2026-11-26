@@ -1,9 +1,13 @@
+// oxlint-disable no-magic-numbers
 import {
     PokemonCreateSchema,
     PokemonUpdateSchema,
     SearchParamsSchema,
 } from '../src/pokemon/validation/pokemon-validation.mts';
 import { describe, expect, test } from 'vitest';
+
+// first value that no longer fits the integer column
+const INT32_OVERFLOW = 2_147_483_648;
 
 const name = { english: 'Victini', german: 'Victini', french: 'Victini', japanese: 'ビクティニ' };
 
@@ -39,8 +43,14 @@ describe('PokemonCreateSchema', () => {
         expect(pokemon.moves).toStrictEqual([]);
     });
 
-    test('rejects a pokedex number outside generation 5', () => {
-        const result = PokemonCreateSchema.safeParse({ pokedexNumber: 493, type1: 'FIRE', name });
+    test.each([1, 25, 1025])('accepts pokedex number %i from any generation', (pokedexNumber) => {
+        const result = PokemonCreateSchema.safeParse({ pokedexNumber, type1: 'FIRE', name });
+
+        expect(result.success).toBe(true);
+    });
+
+    test.each([0, -1, 1.5, INT32_OVERFLOW])('rejects pokedex number %d', (pokedexNumber) => {
+        const result = PokemonCreateSchema.safeParse({ pokedexNumber, type1: 'FIRE', name });
 
         expect(result.success).toBe(false);
     });

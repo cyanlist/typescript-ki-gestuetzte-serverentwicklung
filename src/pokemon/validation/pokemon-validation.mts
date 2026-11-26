@@ -23,7 +23,7 @@ const MoveSchema = z.strictObject({
 });
 
 const PokemonSchema = z.strictObject({
-    pokedexNumber: z.int().min(494).max(649),
+    pokedexNumber: z.int32().min(1),
     type1: PokemonTypeSchema,
     type2: PokemonTypeSchema.optional(),
 });

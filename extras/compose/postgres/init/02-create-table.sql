@@ -15,8 +15,8 @@ CREATE TYPE pokemon_type AS ENUM (
 CREATE TABLE IF NOT EXISTS pokemon (
     id              integer GENERATED ALWAYS AS IDENTITY(START WITH 1000) PRIMARY KEY,
     version         integer NOT NULL DEFAULT 0,
-    -- national dex numbers of generation 5
-    pokedex_number  integer NOT NULL UNIQUE CHECK (pokedex_number BETWEEN 494 AND 649),
+    -- national dex number of any generation
+    pokedex_number  integer NOT NULL UNIQUE CHECK (pokedex_number >= 1),
     type1           pokemon_type NOT NULL,
     type2           pokemon_type,
     created         timestamp NOT NULL DEFAULT NOW(),
