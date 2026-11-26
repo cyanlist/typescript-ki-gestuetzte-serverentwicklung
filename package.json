@@ -14,7 +14,9 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt:check": "oxfmt --check",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@hono/node-server": "2.1.6",
@@ -38,7 +40,8 @@
     "oxlint": "1.92.0",
     "selfsigned": "5.5.0",
     "tsrs": "0.23.0-ts7.1.0-beta",
-    "typescript": "7.1.0-beta"
+    "typescript": "7.1.0-beta",
+    "vitest": "5.1.2"
   },
   "devEngines": {
     "packageManager": {
