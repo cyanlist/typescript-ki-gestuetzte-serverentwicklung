@@ -5,7 +5,10 @@ import { defineConfig } from 'oxlint';
 export default defineConfig({
     plugins: ['import', 'node', 'promise'],
 
-    jsPlugins: ['@stylistic/eslint-plugin'],
+    jsPlugins: [
+        '@stylistic/eslint-plugin',
+        { name: 'anti-slop', specifier: './tools/oxlint/anti-slop/index.ts' },
+    ],
 
     categories: {
         correctness: 'error',
@@ -21,7 +24,22 @@ export default defineConfig({
         node: true,
     },
 
-    ignorePatterns: ['drizzle/**', 'drizzle.config.ts'],
+    ignorePatterns: [
+        'drizzle/**',
+        'drizzle.config.ts',
+        '.agent/**',
+        '.agents/**',
+        '.claude/**',
+        '.codex/**',
+        '.continue/**',
+        '.cursor/**',
+        '.gemini/**',
+        '.opencode/**',
+        '.pi/**',
+        '.roo/**',
+        '.windsurf/**',
+        'tools/oxlint/anti-slop/**',
+    ],
 
     options: {
         denyWarnings: true,
@@ -37,6 +55,25 @@ export default defineConfig({
     },
 
     rules: {
+        'oxc/no-accumulating-spread': 'error',
+        'anti-slop/no-array-filter-map': 'error',
+        'anti-slop/no-reduce-accumulator-copy': 'error',
+        'anti-slop/no-chained-type-assertions': 'error',
+        'anti-slop/no-conditional-empty-object-spread': 'error',
+        'anti-slop/no-known-value-widening': 'error',
+        'anti-slop/no-module-mocking': 'error',
+        'anti-slop/no-object-parameters': 'error',
+        'anti-slop/no-reflect-apply': 'error',
+        'anti-slop/no-reflect-get': 'error',
+        'anti-slop/no-runtime-typeof': 'error',
+        'anti-slop/no-shape-in-symbol-names': 'error',
+        'anti-slop/no-unknown-parameters': 'error',
+        'anti-slop/no-unknown-returns': 'error',
+        'anti-slop/no-unknown-type-aliases': 'error',
+        'anti-slop/no-unsafe-dictionary-type': 'error',
+        'anti-slop/no-widen-then-assert': 'error',
+        'anti-slop/require-readable-spacing': 'error',
+        'anti-slop/require-safety-comment-for-type-assertion': 'error',
         'typescript/array-type': ['error', { default: 'array' }],
         'typescript/consistent-type-definitions': ['error', 'type'],
         'typescript/consistent-type-exports': 'error',

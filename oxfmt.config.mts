@@ -12,5 +12,13 @@ export default defineConfig({
             },
         },
     ],
-    ignorePatterns: ['*.md', 'drizzle/**', 'extras/compose/**/*.sql', 'pnpm-lock.yaml'],
+    ignorePatterns: [
+        '*.md',
+        'drizzle/**',
+        'extras/compose/**/*.sql',
+        'pnpm-lock.yaml',
+        '.claude/**',
+        '.agents/**',
+        'tools/oxlint/anti-slop/**',
+    ],
 });
