@@ -22,18 +22,22 @@ const MoveSchema = z.strictObject({
     level: z.int().min(1).max(100),
 });
 
-export const PokemonCreateSchema = z
-    .strictObject({
-        pokedexNumber: z.int().min(494).max(649),
-        type1: PokemonTypeSchema,
-        type2: PokemonTypeSchema.optional(),
-        name: NameSchema,
-        moves: z.array(MoveSchema).default([]),
-    })
-    .refine(({ type1, type2 }) => type1 !== type2, {
-        message: 'type2 must differ from type1',
-        path: ['type2'],
-    });
+const PokemonSchema = z.strictObject({
+    pokedexNumber: z.int().min(494).max(649),
+    type1: PokemonTypeSchema,
+    type2: PokemonTypeSchema.optional(),
+});
+
+const typesDiffer = ({ type1, type2 }: Readonly<z.infer<typeof PokemonSchema>>) => type1 !== type2;
+const typesDifferError = { message: 'type2 must differ from type1', path: ['type2'] };
+
+export const PokemonCreateSchema = PokemonSchema.extend({
+    name: NameSchema,
+    moves: z.array(MoveSchema).default([]),
+}).refine(typesDiffer, typesDifferError);
+
+export const PokemonUpdateSchema = PokemonSchema.refine(typesDiffer, typesDifferError);
 
 export type SearchParams = z.infer<typeof SearchParamsSchema>;
 export type PokemonCreate = z.infer<typeof PokemonCreateSchema>;
+export type PokemonUpdate = z.infer<typeof PokemonUpdateSchema>;

@@ -1,4 +1,9 @@
-import { NotFoundError, PokedexNumberExistsError } from './pokemon/service/errors.mts';
+import {
+    NotFoundError,
+    PokedexNumberExistsError,
+    VersionInvalidError,
+    VersionOutdatedError,
+} from './pokemon/service/errors.mts';
 import { problemDetails, status } from './problem-details.mts';
 import { BadRequestError } from './pokemon/router/errors.mts';
 import { Hono } from 'hono';
@@ -34,6 +39,9 @@ app.onError((err, c) => {
     }
     if (err instanceof PokedexNumberExistsError) {
         return problemDetails(c, status.unprocessableContent, { detail: err.message });
+    }
+    if (err instanceof VersionInvalidError || err instanceof VersionOutdatedError) {
+        return problemDetails(c, status.preconditionFailed, { detail: err.message });
     }
     console.error(err);
     return problemDetails(c, status.internalServerError);
