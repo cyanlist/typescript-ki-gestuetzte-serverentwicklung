@@ -5,6 +5,8 @@
   "description": "REST server for generation 5 Pokemon with Hono, Drizzle and Keycloak",
   "type": "module",
   "scripts": {
+    "start": "node --env-file=.env src/index.mts",
+    "dev": "node --env-file=.env --watch src/index.mts",
     "db:pull": "drizzle-kit pull",
     "db:studio": "drizzle-kit studio",
     "tsc": "tsc --pretty",
@@ -14,9 +16,13 @@
     "fmt:check": "oxfmt --check"
   },
   "dependencies": {
+    "@hono/node-server": "2.1.6",
     "dotenv": "18.0.9",
     "drizzle-orm": "1.0.0-rc.5",
-    "pg": "8.23.1"
+    "hono": "5.0.0-rc.0",
+    "jose": "6.2.15",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "5.10.0",
