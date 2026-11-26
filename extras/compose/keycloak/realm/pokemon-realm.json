@@ -26,7 +26,10 @@
   "roles": {
     "client": {
       "pokemon-client": [
-        { "name": "admin", "description": "May create, update and delete Pokemon" },
+        {
+          "name": "admin",
+          "description": "May create, update and delete Pokemon"
+        },
         { "name": "user", "description": "May read Pokemon" }
       ]
     }

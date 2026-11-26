@@ -1,4 +1,3 @@
-import { sql } from 'drizzle-orm';
 import {
     check,
     foreignKey,
@@ -9,6 +8,7 @@ import {
     timestamp,
     unique,
 } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
 
 export const pokemonSchema = pgSchema('pokemon');
 

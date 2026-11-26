@@ -7,7 +7,11 @@
   "scripts": {
     "db:pull": "drizzle-kit pull",
     "db:studio": "drizzle-kit studio",
-    "tsc": "tsc --pretty"
+    "tsc": "tsc --pretty",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
   },
   "dependencies": {
     "dotenv": "18.0.9",
@@ -15,12 +19,16 @@
     "pg": "8.23.1"
   },
   "devDependencies": {
+    "@stylistic/eslint-plugin": "5.10.0",
     "@tsconfig/node-ts": "23.6.4",
     "@tsconfig/node26": "26.0.1",
     "@tsconfig/strictest": "2.0.8",
     "@types/node": "26.6.6",
     "@types/pg": "8.23.1",
     "drizzle-kit": "1.0.0-rc.5",
+    "oxfmt": "0.77.0",
+    "oxlint": "1.92.0",
+    "tsrs": "0.23.0-ts7.1.0-beta",
     "typescript": "7.1.0-beta"
   },
   "devEngines": {
