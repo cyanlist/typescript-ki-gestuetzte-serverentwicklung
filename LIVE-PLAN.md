@@ -42,17 +42,18 @@ Allgemeine Vorgaben, die in jeden Prompt gehören (oder einmal am Anfang):
 
 ## Schritt 2: Hono-Server mit HTTP/2 und TLS
 
-**Vorbereitung (Zertifikat, einmalig, `key.pem` ist in `.gitignore`):**
+**Prompt (Zertifikat):**
 
-```bash
-# Git Bash
-mkdir -p src/config/tls
-MSYS_NO_PATHCONV=1 openssl req -x509 -newkey rsa:4096 -sha256 -days 730 -nodes \
-  -keyout src/config/tls/key.pem -out src/config/tls/certificate.crt \
-  -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
-```
+> Installiere selfsigned@5.5.0 als devDependency. Erstelle `scripts/generate-cert.mts`, das mit
+> `generate` aus selfsigned einen RSA-Schlüssel (4096 Bit, SHA-256, 2 Jahre gültig, CN `localhost`,
+> subjectAltName `localhost`, `127.0.0.1`, `::1`) erzeugt und als `src/config/tls/key.pem` und
+> `src/config/tls/certificate.crt` speichert. Existieren beide schon, nichts tun, außer mit
+> `--force`. Skript `cert` in package.json, `src/config/tls/` in `.gitignore`, `scripts/**/*` in
+> die `include` von `tsconfig.json`.
 
-**Prompt:**
+Danach `pnpm cert` ausführen. Nach einem frischen Klon ist das immer der erste Schritt.
+
+**Prompt (Server):**
 
 > Installiere hono@5.0.0-rc.0, @hono/node-server@2.1.6, zod@4.6.7 und jose@6.2.15. Erstelle
 > `src/config/config.mts`, das PORT (Default 3000), DATABASE_URL, KEYCLOAK_URL und CLIENT_ID aus
