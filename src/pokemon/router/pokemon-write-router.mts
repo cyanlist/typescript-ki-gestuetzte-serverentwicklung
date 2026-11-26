@@ -3,6 +3,7 @@ import { create, update } from '../service/pokemon-write-service.mts';
 import { problemDetails, status } from '../../problem-details.mts';
 import { BadRequestError } from './errors.mts';
 import { Hono } from 'hono';
+import { rolesRequired } from '../../security/roles-required.mts';
 
 export const router = new Hono();
 
@@ -16,7 +17,7 @@ const parseJson = async (req: Readonly<{ json: () => Promise<unknown> }>) => {
     }
 };
 
-router.post('/', async (c) => {
+router.post('/', rolesRequired('admin'), async (c) => {
     const pokemon = PokemonCreateSchema.parse(await parseJson(c.req));
     const id = await create(pokemon);
 
@@ -25,7 +26,7 @@ router.post('/', async (c) => {
     return c.body(null, 201);
 });
 
-router.put('/:id', async (c) => {
+router.put('/:id', rolesRequired('admin'), async (c) => {
     const id = c.req.param('id');
     if (!ID_PATTERN.test(id)) {
         return c.notFound();

@@ -1,3 +1,4 @@
+import { ForbiddenError, UnauthorizedError } from './security/errors.mts';
 import {
     NotFoundError,
     PokedexNumberExistsError,
@@ -42,6 +43,13 @@ app.onError((err, c) => {
     }
     if (err instanceof VersionInvalidError || err instanceof VersionOutdatedError) {
         return problemDetails(c, status.preconditionFailed, { detail: err.message });
+    }
+    if (err instanceof UnauthorizedError) {
+        c.header('WWW-Authenticate', 'Bearer');
+        return problemDetails(c, status.unauthorized, { detail: err.message });
+    }
+    if (err instanceof ForbiddenError) {
+        return problemDetails(c, status.forbidden, { detail: err.message });
     }
     console.error(err);
     return problemDetails(c, status.internalServerError);
