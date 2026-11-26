@@ -1,0 +1,5 @@
+{
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "npm.packageManager": "pnpm",
+  "files.eol": "\n"
+}

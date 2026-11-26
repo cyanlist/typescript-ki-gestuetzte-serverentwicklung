@@ -1,0 +1,56 @@
+{
+  "realm": "pokemon",
+  "enabled": true,
+  "sslRequired": "none",
+  "accessTokenLifespan": 1800,
+  "accessTokenLifespanForImplicitFlow": 1800,
+  "ssoSessionIdleTimeout": 3600,
+  "clients": [
+    {
+      "clientId": "pokemon-client",
+      "name": "Pokemon Client",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "7WIvelRPjMuFH3DASiT2JBLCytX9G4NfZYbo8VUhp1qzwag0",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": true,
+      "rootUrl": "https://localhost:3000",
+      "redirectUris": ["*"],
+      "webOrigins": ["+"],
+      "protocol": "openid-connect"
+    }
+  ],
+  "roles": {
+    "client": {
+      "pokemon-client": [
+        { "name": "admin", "description": "May create, update and delete Pokemon" },
+        { "name": "user", "description": "May read Pokemon" }
+      ]
+    }
+  },
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "admin@acme.com",
+      "firstName": "Pokemon",
+      "lastName": "Admin",
+      "credentials": [{ "type": "password", "value": "p", "temporary": false }],
+      "clientRoles": { "pokemon-client": ["admin"] }
+    },
+    {
+      "username": "user",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "user@acme.com",
+      "firstName": "Pokemon",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "p", "temporary": false }],
+      "clientRoles": { "pokemon-client": ["user"] }
+    }
+  ]
+}

@@ -1,0 +1,606 @@
+{
+  "type": "base",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "4fcb1740-5f33-47d7-8f85-952a55ad1d80",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "pokemon"
+      ],
+      "writes": [
+        "s|sch|pokemon",
+        "n|sch|pokemon",
+        "e|sch|pokemon"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "pokemon",
+        "pokemon_type"
+      ],
+      "writes": [
+        "s|enum|pokemon.pokemon_type",
+        "n|enum|pokemon.pokemon_type",
+        "e|enum|pokemon.pokemon_type",
+        "n|type|pokemon.pokemon_type"
+      ],
+      "reads": [
+        "n|sch|pokemon"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "pokemon",
+        "move"
+      ],
+      "writes": [
+        "s|tbl|pokemon.move",
+        "n|tbl|pokemon.move",
+        "e|tbl|pokemon.move",
+        "n|rel|pokemon.move",
+        "n|type|pokemon.move",
+        "n|rel|pokemon.move_pkey"
+      ],
+      "reads": [
+        "n|sch|pokemon",
+        "n|enum|pokemon.pokemon_type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "pokemon",
+        "name"
+      ],
+      "writes": [
+        "s|tbl|pokemon.name",
+        "n|tbl|pokemon.name",
+        "e|tbl|pokemon.name",
+        "n|rel|pokemon.name",
+        "n|type|pokemon.name",
+        "n|rel|pokemon.name_pkey",
+        "n|rel|pokemon.name_pokemon_id_key"
+      ],
+      "reads": [
+        "n|sch|pokemon"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "pokemon",
+        "pokemon"
+      ],
+      "writes": [
+        "s|tbl|pokemon.pokemon",
+        "n|tbl|pokemon.pokemon",
+        "e|tbl|pokemon.pokemon",
+        "n|rel|pokemon.pokemon",
+        "n|type|pokemon.pokemon",
+        "n|rel|pokemon.pokemon_pkey",
+        "n|rel|pokemon.pokemon_pokedex_number_key"
+      ],
+      "reads": [
+        "n|sch|pokemon",
+        "n|enum|pokemon.pokemon_type",
+        "n|enum|pokemon.pokemon_type"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "pokemon",
+        "move",
+        "move_pokemon_id_idx"
+      ],
+      "writes": [
+        "s|idx|pokemon.move_pokemon_id_idx",
+        "n|idx|pokemon.move_pokemon_id_idx",
+        "e|idx|pokemon.move_pokemon_id_idx",
+        "n|rel|pokemon.move_pokemon_id_idx"
+      ],
+      "reads": [
+        "n|tbl|pokemon.move",
+        "n|sch|pokemon",
+        "n|col|pokemon.move.pokemon_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "pokemon",
+        "name"
+      ],
+      "writes": [
+        "s|fk|pokemon.name.name_pokemon_id_fkey",
+        "n|fk|pokemon.name.name_pokemon_id_fkey",
+        "e|fk|pokemon.name.name_pokemon_id_fkey",
+        "n|con|pokemon.name.name_pokemon_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|pokemon.name",
+        "n|sch|pokemon",
+        "n|tbl|pokemon.pokemon",
+        "n|sch|pokemon",
+        "n|col|pokemon.name.pokemon_id",
+        "n|col|pokemon.pokemon.id",
+        "e|uniqueness|pokemon.pokemon.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "pokemon",
+        "move"
+      ],
+      "writes": [
+        "s|fk|pokemon.move.move_pokemon_id_fkey",
+        "n|fk|pokemon.move.move_pokemon_id_fkey",
+        "e|fk|pokemon.move.move_pokemon_id_fkey",
+        "n|con|pokemon.move.move_pokemon_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|pokemon.move",
+        "n|sch|pokemon",
+        "n|tbl|pokemon.pokemon",
+        "n|sch|pokemon",
+        "n|col|pokemon.move.pokemon_id",
+        "n|col|pokemon.pokemon.id",
+        "e|uniqueness|pokemon.pokemon.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "name": "pokemon",
+      "entityType": "schemas"
+    },
+    {
+      "schema": "pokemon",
+      "name": "move",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "pokemon",
+      "name": "name",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "pokemon",
+      "name": "pokemon",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "pokemon",
+      "name": "pokemon_type",
+      "values": [
+        "NORMAL",
+        "FIRE",
+        "WATER",
+        "GRASS",
+        "ELECTRIC",
+        "ICE",
+        "FIGHTING",
+        "POISON",
+        "GROUND",
+        "FLYING",
+        "PSYCHIC",
+        "BUG",
+        "ROCK",
+        "GHOST",
+        "DRAGON",
+        "DARK",
+        "STEEL",
+        "FAIRY"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "pokemon",
+      "table": "name",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "name_id_seq",
+        "increment": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "startWith": "1000",
+        "cycle": false,
+        "cache": 1
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "move",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "move_id_seq",
+        "increment": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "startWith": "1000",
+        "cycle": false,
+        "cache": 1
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "pokemon",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "pokemon_id_seq",
+        "increment": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "startWith": "1000",
+        "cycle": false,
+        "cache": 1
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "name",
+      "name": "english",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "pokemon",
+      "name": "version",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "move",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "name",
+      "name": "german",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "pokemon",
+      "name": "pokedex_number",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "move",
+      "name": "type",
+      "type": "pokemon_type",
+      "typeSchema": "pokemon",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "move",
+      "name": "level",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "name",
+      "name": "french",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "pokemon",
+      "name": "type1",
+      "type": "pokemon_type",
+      "typeSchema": "pokemon",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "move",
+      "name": "pokemon_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "name",
+      "name": "japanese",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "pokemon",
+      "name": "type2",
+      "type": "pokemon_type",
+      "typeSchema": "pokemon",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "pokemon",
+      "name": "created",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "name",
+      "name": "pokemon_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "pokemon",
+      "name": "updated",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "pokemon",
+      "table": "move",
+      "name": "move_pokemon_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null,
+          "isExpression": false,
+          "value": "pokemon_id"
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "pokemon",
+      "table": "name",
+      "name": "name_pokemon_id_fkey",
+      "nameExplicit": true,
+      "columns": [
+        "pokemon_id"
+      ],
+      "schemaTo": "pokemon",
+      "tableTo": "pokemon",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "pokemon",
+      "table": "move",
+      "name": "move_pokemon_id_fkey",
+      "nameExplicit": true,
+      "columns": [
+        "pokemon_id"
+      ],
+      "schemaTo": "pokemon",
+      "tableTo": "pokemon",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "pokemon",
+      "table": "pokemon",
+      "name": "pokemon_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "pokemon",
+      "table": "name",
+      "name": "name_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "pokemon",
+      "table": "move",
+      "name": "move_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "pokemon",
+      "table": "pokemon",
+      "name": "pokemon_pokedex_number_key",
+      "nameExplicit": true,
+      "columns": [
+        "pokedex_number"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "pokemon",
+      "table": "name",
+      "name": "name_pokemon_id_key",
+      "nameExplicit": true,
+      "columns": [
+        "pokemon_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "pokemon",
+      "table": "pokemon",
+      "name": "pokemon_check",
+      "value": "((type2 IS NULL) OR (type2 <> type1))",
+      "entityType": "checks"
+    },
+    {
+      "schema": "pokemon",
+      "table": "pokemon",
+      "name": "pokemon_pokedex_number_check",
+      "value": "((pokedex_number >= 494) AND (pokedex_number <= 649))",
+      "entityType": "checks"
+    },
+    {
+      "schema": "pokemon",
+      "table": "move",
+      "name": "move_level_check",
+      "value": "((level >= 1) AND (level <= 100))",
+      "entityType": "checks"
+    }
+  ]
+}

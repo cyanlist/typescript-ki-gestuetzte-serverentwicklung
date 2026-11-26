@@ -1,0 +1,22 @@
+{
+  "extends": [
+    "@tsconfig/strictest/tsconfig",
+    "@tsconfig/node26/tsconfig",
+    "@tsconfig/node-ts"
+  ],
+  "include": ["src/**/*", "test/**/*"],
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "esnext",
+    "lib": ["esnext"],
+    "types": ["node", "pg"],
+    "declaration": true,
+    "incremental": true,
+    "noErrorTruncation": true,
+    "outDir": "./dist",
+    "removeComments": true,
+    "rootDir": ".",
+    "sourceMap": true
+  }
+}

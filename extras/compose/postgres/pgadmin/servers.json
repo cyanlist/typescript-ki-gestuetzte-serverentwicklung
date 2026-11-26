@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "pokemon",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "pokemon",
+      "Username": "pokemon",
+      "SSLMode": "prefer"
+    }
+  }
+}

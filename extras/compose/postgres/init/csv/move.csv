@@ -1,0 +1,42 @@
+id;name;type;level;pokemon_id
+1;Confusion;PSYCHIC;1;1
+2;Focus Energy;NORMAL;1;1
+3;Quick Attack;NORMAL;9;1
+4;Endure;NORMAL;17;1
+5;Tackle;NORMAL;1;2
+6;Leer;NORMAL;4;2
+7;Vine Whip;GRASS;7;2
+8;Wrap;NORMAL;10;2
+9;Growth;NORMAL;13;2
+10;Tackle;NORMAL;1;3
+11;Leer;NORMAL;1;3
+12;Vine Whip;GRASS;1;3
+13;Wrap;NORMAL;10;3
+14;Tackle;NORMAL;1;4
+15;Leer;NORMAL;1;4
+16;Vine Whip;GRASS;1;4
+17;Wrap;NORMAL;1;4
+18;Tackle;NORMAL;1;5
+19;Tail Whip;NORMAL;3;5
+20;Ember;FIRE;7;5
+21;Defense Curl;NORMAL;13;5
+22;Tackle;NORMAL;1;6
+23;Tail Whip;NORMAL;1;6
+24;Ember;FIRE;1;6
+25;Arm Thrust;FIGHTING;17;6
+26;Tackle;NORMAL;1;7
+27;Tail Whip;NORMAL;1;7
+28;Ember;FIRE;1;7
+29;Hammer Arm;FIGHTING;1;7
+30;Tackle;NORMAL;1;8
+31;Tail Whip;NORMAL;5;8
+32;Water Gun;WATER;7;8
+33;Focus Energy;NORMAL;13;8
+34;Tackle;NORMAL;1;9
+35;Tail Whip;NORMAL;1;9
+36;Water Gun;WATER;1;9
+37;Focus Energy;NORMAL;13;9
+38;Tackle;NORMAL;1;10
+39;Tail Whip;NORMAL;1;10
+40;Water Gun;WATER;1;10
+41;Megahorn;BUG;1;10

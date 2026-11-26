@@ -1,0 +1,20 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+
+.env
+
+log
+logs
+*.log
+pnpm-debug.log*
+
+.idea
+*.iml
+.DS_Store
+Thumbs.db
+
+# course material, kept locally only
+drizzle.zip
+hono.zip

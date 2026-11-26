@@ -1,0 +1,42 @@
+{
+  "name": "pokemon",
+  "version": "2026.11.0",
+  "private": true,
+  "description": "REST server for generation 5 Pokemon with Hono, Drizzle and Keycloak",
+  "type": "module",
+  "scripts": {
+    "db:pull": "drizzle-kit pull",
+    "db:studio": "drizzle-kit studio",
+    "tsc": "tsc --pretty"
+  },
+  "dependencies": {
+    "dotenv": "18.0.9",
+    "drizzle-orm": "1.0.0-rc.5",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@tsconfig/node-ts": "23.6.4",
+    "@tsconfig/node26": "26.0.1",
+    "@tsconfig/strictest": "2.0.8",
+    "@types/node": "26.6.6",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "1.0.0-rc.5",
+    "typescript": "7.1.0-beta"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.21.0",
+      "onFail": "warn"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^26.13.1",
+      "onFail": "warn"
+    }
+  },
+  "engines": {
+    "node": "^26.13.1",
+    "pnpm": "^12.21.0"
+  }
+}

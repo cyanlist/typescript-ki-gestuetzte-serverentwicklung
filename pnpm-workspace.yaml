@@ -1,0 +1,9 @@
+saveExact: true
+savePrefix: ""
+
+# required by drizzle-kit
+allowBuilds:
+  esbuild: true
+
+dedupeDirectDeps: true
+blockExoticSubdeps: true

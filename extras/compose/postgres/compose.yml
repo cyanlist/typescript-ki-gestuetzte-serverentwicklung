@@ -1,0 +1,56 @@
+# unique project name avoids clashes with other compose projects named "postgres"
+name: pokemon-ki
+
+services:
+  postgres:
+    image: postgres:19-trixie
+    ports:
+      - published: 5432
+        target: 5432
+    volumes:
+      - pg_data:/var/lib/postgresql
+      # scripts only run on first start with an empty volume
+      - ./init:/docker-entrypoint-initdb.d:ro
+    environment:
+      TZ: Europe/Berlin
+      POSTGRES_PASSWORD: p
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    networks: [acme-network]
+    hostname: postgres
+    container_name: pokemon-ki-postgres
+    healthcheck:
+      test: [CMD, pg_isready, --dbname=postgres, --username=postgres]
+      interval: 5s
+      timeout: 2s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    ports:
+      - published: 8888
+        target: 80
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@acme.com
+      PGADMIN_DEFAULT_PASSWORD: p
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [acme-network]
+    container_name: pokemon-ki-pgadmin
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+  pgadmin_data:
+
+networks:
+  acme-network:
+    name: acme-network
