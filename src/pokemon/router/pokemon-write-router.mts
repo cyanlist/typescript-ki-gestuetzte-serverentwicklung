@@ -1,24 +1,29 @@
+import { Hono, type HonoRequest } from 'hono';
 import { PokemonCreateSchema, PokemonUpdateSchema } from '../validation/pokemon-validation.mts';
 import { create, update } from '../service/pokemon-write-service.mts';
 import { problemDetails, status } from '../../problem-details.mts';
 import { BadRequestError } from './errors.mts';
-import { Hono } from 'hono';
 import { rolesRequired } from '../../security/roles-required.mts';
+import { type z } from 'zod';
 
 export const router = new Hono();
 
 const ID_PATTERN = /^[1-9]\d{0,9}$/u;
 
-const parseJson = async (req: Readonly<{ json: () => Promise<unknown> }>) => {
+const parseBody = async <Output,>(req: HonoRequest, schema: z.ZodType<Output>) => {
+    let json: unknown;
+
     try {
-        return await req.json();
+        json = await req.json();
     } catch {
         throw new BadRequestError('Request body is not valid JSON.');
     }
+
+    return schema.parse(json);
 };
 
 router.post('/', rolesRequired('admin'), async (c) => {
-    const pokemon = PokemonCreateSchema.parse(await parseJson(c.req));
+    const pokemon = await parseBody(c.req, PokemonCreateSchema);
     const id = await create(pokemon);
 
     const baseUrl = c.req.url.replace(/\/$/u, '');
@@ -42,7 +47,7 @@ router.put('/:id', rolesRequired('admin'), async (c) => {
         });
     }
 
-    const pokemon = PokemonUpdateSchema.parse(await parseJson(c.req));
+    const pokemon = await parseBody(c.req, PokemonUpdateSchema);
     const version = await update(Number(id), pokemon, ifMatch);
 
     c.header('ETag', `"${version}"`);

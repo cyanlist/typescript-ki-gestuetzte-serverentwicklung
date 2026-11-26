@@ -17,12 +17,23 @@ export const findById = async (id: number) => {
     return pokemon;
 };
 
+type PokemonFilter = NonNullable<
+    NonNullable<Parameters<typeof db.query.pokemonTable.findMany>[0]>['where']
+>;
+
 export const find = async ({ name, type }: SearchParams) => {
+    const where: PokemonFilter = {};
+
+    if (type !== undefined) {
+        where.OR = [{ type1: type }, { type2: type }];
+    }
+
+    if (name !== undefined) {
+        where.name = { english: { ilike: `%${name}%` } };
+    }
+
     const pokemons = await db.query.pokemonTable.findMany({
-        where: {
-            ...(type === undefined ? {} : { OR: [{ type1: type }, { type2: type }] }),
-            ...(name === undefined ? {} : { name: { english: { ilike: `%${name}%` } } }),
-        },
+        where,
         with: withRelations,
         orderBy: { pokedexNumber: 'asc' },
     });

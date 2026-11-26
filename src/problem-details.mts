@@ -1,5 +1,5 @@
-import { type ContentfulStatusCode } from 'hono/utils/http-status';
 import { type Context } from 'hono';
+import { type ZodError } from 'zod';
 
 export const status = {
     badRequest: 400,
@@ -12,7 +12,9 @@ export const status = {
     internalServerError: 500,
 } as const;
 
-const titles: Readonly<Record<number, string>> = {
+type StatusCode = (typeof status)[keyof typeof status];
+
+const titles = {
     [status.badRequest]: 'Bad Request',
     [status.unauthorized]: 'Unauthorized',
     [status.forbidden]: 'Forbidden',
@@ -21,17 +23,22 @@ const titles: Readonly<Record<number, string>> = {
     [status.unprocessableContent]: 'Unprocessable Content',
     [status.preconditionRequired]: 'Precondition Required',
     [status.internalServerError]: 'Internal Server Error',
-};
+} as const satisfies Readonly<Record<StatusCode, string>>;
+
+type ProblemMembers = Readonly<{
+    detail?: string;
+    errors?: ZodError['issues'];
+}>;
 
 // RFC 9457: https://www.rfc-editor.org/rfc/rfc9457
 export const problemDetails = (
     c: Context,
-    statusCode: ContentfulStatusCode,
-    members: Readonly<{ detail?: string; [extension: string]: unknown }> = {},
+    statusCode: StatusCode,
+    members: ProblemMembers = {},
 ) => {
     const body = {
         type: 'about:blank',
-        title: titles[statusCode] ?? 'Error',
+        title: titles[statusCode],
         status: statusCode,
         instance: c.req.path,
         ...members,
