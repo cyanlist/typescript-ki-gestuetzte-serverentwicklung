@@ -1,0 +1,46 @@
+info:
+  name: Create Pokemon without token
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{restUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "pokedexNumber": {{pokedexNumber}},
+        "type1": "DARK",
+        "name": {
+          "english": "Zorua",
+          "german": "Zorua",
+          "french": "Zorua",
+          "japanese": "ゾロア"
+        },
+        "moves": [
+          { "name": "Scratch", "type": "NORMAL", "level": 1 },
+          { "name": "Leer", "type": "NORMAL", "level": 1 }
+        ]
+      }
+  auth: none
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // generation 5 numbers outside the seed data (494-503)
+        bru.setVar('pokedexNumber', 504 + Math.floor(Math.random() * 146));
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "401"
+    - expression: res.headers['content-type']
+      operator: eq
+      value: application/problem+json
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -167,6 +167,19 @@ Windows-curl kann kein HTTP/2. Bruno nutzt HTTP/1.1, was dank `allowHTTP1` geht.
 
 ---
 
+## Bruno-Collection
+
+Liegt unter `extras/bruno/pokemon` (auf `main` aus `practice` holen:
+`git checkout practice -- extras/bruno`).
+
+- In VS Code die Bruno-Extension öffnen und den Ordner `extras/bruno/pokemon` als Collection öffnen.
+- Environment `pokemon` auswählen (Client-Secret und Passwort sind dort eingetragen).
+- SSL-Zertifikatsprüfung in den Bruno-Einstellungen ausschalten (selbstsigniertes Zertifikat).
+- Ordner `Create` und `Update` holen den Token automatisch per OAuth 2 (Password Grant) als `admin`,
+  `Create as user` als `user`, `Without token` schickt keinen Token.
+- `Update` der Reihe nach ausführen (Runner): Request 1 legt ein Pokemon an, die weiteren ändern es.
+- Jeder Request prüft per Assertion den erwarteten Statuscode.
+
 ## Abnahme
 
 - Requests mit Bruno (HTTP/1.1) oder im Browser

@@ -1,0 +1,41 @@
+info:
+  name: Duplicate pokedex number 501
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{restUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "pokedexNumber": 501,
+        "type1": "DARK",
+        "name": {
+          "english": "Zorua",
+          "german": "Zorua",
+          "french": "Zorua",
+          "japanese": "ゾロア"
+        },
+        "moves": [
+          { "name": "Scratch", "type": "NORMAL", "level": 1 },
+          { "name": "Leer", "type": "NORMAL", "level": 1 }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "422"
+    - expression: res.headers['content-type']
+      operator: eq
+      value: application/problem+json
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,35 @@
+info:
+  name: 2 Update with If-Match 0
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{updateUrl}}"
+  headers:
+    - name: If-Match
+      value: '"0"'
+  body:
+    type: json
+    data: |-
+      {
+        "pokedexNumber": {{updateNumber}},
+        "type1": "DARK",
+        "type2": "GHOST"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "204"
+    - expression: res.headers.etag
+      operator: eq
+      value: '"1"'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

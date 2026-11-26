@@ -1,0 +1,49 @@
+info:
+  name: 1 Create Pokemon to update
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{restUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "pokedexNumber": {{updateNumber}},
+        "type1": "DARK",
+        "name": {
+          "english": "Zorua",
+          "german": "Zorua",
+          "french": "Zorua",
+          "japanese": "ゾロア"
+        },
+        "moves": [
+          { "name": "Scratch", "type": "NORMAL", "level": 1 },
+          { "name": "Leer", "type": "NORMAL", "level": 1 }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // generation 5 numbers outside the seed data (494-503)
+        bru.setVar('updateNumber', 504 + Math.floor(Math.random() * 146));
+    - type: after-response
+      code: |-
+        bru.setVar('updateUrl', res.headers.location);
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.headers.location
+      operator: matches
+      value: /rest\/[1-9]\d*$
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

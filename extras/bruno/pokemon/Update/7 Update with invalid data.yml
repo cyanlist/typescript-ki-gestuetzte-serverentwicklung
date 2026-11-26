@@ -1,0 +1,31 @@
+info:
+  name: 7 Update with invalid data
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: "{{updateUrl}}"
+  headers:
+    - name: If-Match
+      value: '"1"'
+  body:
+    type: json
+    data: |-
+      { "pokedexNumber": 494, "type1": "WATER", "type2": "WATER" }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "422"
+    - expression: res.headers['content-type']
+      operator: eq
+      value: application/problem+json
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,8 @@
+name: pokemon
+variables:
+  - name: clientId
+    value: pokemon-client
+  - name: clientSecret
+    value: 7WIvelRPjMuFH3DASiT2JBLCytX9G4NfZYbo8VUhp1qzwag0
+  - name: password
+    value: p

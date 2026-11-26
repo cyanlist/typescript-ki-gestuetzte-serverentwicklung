@@ -1,0 +1,31 @@
+info:
+  name: Update Pokemon without token
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{restUrl}}/8"
+  headers:
+    - name: If-Match
+      value: '"0"'
+  body:
+    type: json
+    data: |-
+      { "pokedexNumber": 501, "type1": "WATER" }
+  auth: none
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "401"
+    - expression: res.headers['content-type']
+      operator: eq
+      value: application/problem+json
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

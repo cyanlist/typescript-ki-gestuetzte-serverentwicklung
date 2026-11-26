@@ -1,0 +1,7 @@
+info:
+  name: Find with query
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

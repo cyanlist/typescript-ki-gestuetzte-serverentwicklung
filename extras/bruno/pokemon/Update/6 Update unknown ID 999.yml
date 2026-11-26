@@ -1,0 +1,35 @@
+info:
+  name: 6 Update unknown ID 999
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{restUrl}}/999"
+  headers:
+    - name: If-Match
+      value: '"0"'
+  body:
+    type: json
+    data: |-
+      {
+        "pokedexNumber": {{updateNumber}},
+        "type1": "DARK",
+        "type2": "GHOST"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "404"
+    - expression: res.headers['content-type']
+      operator: eq
+      value: application/problem+json
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

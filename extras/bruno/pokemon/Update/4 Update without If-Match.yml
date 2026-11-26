@@ -1,0 +1,32 @@
+info:
+  name: 4 Update without If-Match
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{updateUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "pokedexNumber": {{updateNumber}},
+        "type1": "DARK",
+        "type2": "GHOST"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "428"
+    - expression: res.headers['content-type']
+      operator: eq
+      value: application/problem+json
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

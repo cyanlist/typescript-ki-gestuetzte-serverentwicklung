@@ -1,0 +1,35 @@
+info:
+  name: 3 Update again with If-Match 0 (lost update)
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{updateUrl}}"
+  headers:
+    - name: If-Match
+      value: '"0"'
+  body:
+    type: json
+    data: |-
+      {
+        "pokedexNumber": {{updateNumber}},
+        "type1": "DARK",
+        "type2": "GHOST"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "412"
+    - expression: res.headers['content-type']
+      operator: eq
+      value: application/problem+json
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
